@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:ital,wght@0,600;1,600&display=swap');
+
+:root {
+    --cor-primaria: #2c2c2c;
+    --cor-segundaria: #f6f6f6;
+    --cor-terciaria: #22D4FD;
+    --cor-quartaCor: green ;
+    --quinta--cor: #2c2c2c;
+    --cor-hover: #445244;
+
+    --fonte-principal: 'Krona One', 'sans-serif';
+    --fonte-segundaria: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0; /* Margem*/
+    padding: 0; /* preemchimento */
+}
+
+body {
+    /* height: 100vh; tamanho da tela 100% */
+    box-sizing: border-box;  /*para não deixa que alguma coisa saia da tela */  
+    background-color: var(--cor-primaria); /*cor de fundo */
+    color: var(--cor-segundaria); /* cor da fonte */
+    margin: 0;
+}
+
+.titulo-destaque {
+    color: var(--cor-terciaria); /*cor em destaque*/
+}
+
+.titulo-padrao {
+    color: var(--cor-quartaCor);
+}
+
+.cabecario {
+    padding: 2% 0% 0% 15%;
+
+}
+
+.cabecario_menu {
+    display: flex;
+    gap: 80px;
+}
+
+.cabecalho_menu_link {
+    font-family: var(--fonte-segundaria);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--cor-terciaria);
+    text-decoration: none;
+
+}
+
+.apresentacao {
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5% 15%;
+    gap: 82px;
+}
+
+.apresentacao_conteudo {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    
+}
+
+.apresentacao_conteudo_titulo {
+    font-size: 2.25rem;
+    font-family:  var(--fonte-principal);
+}
+
+.apresentacao_conteudo_texto {
+    font-size: 1.20rem;
+    font-family:  var(--fonte-principal);
+    
+}
+
+.apresentacao_link {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.apresentacao_link_subtitulo {
+    font-family:  var(--fonte-principal);
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+.apresentacao_link_navegacao {
+    /*background-color: #22D4FD;*/
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    border: 2px solid var(--cor-terciaria);
+    width: 50%;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 21.5px 0;
+    text-decoration: none;
+    color: var(--cor-segundaria);
+    font-family: var(--fonte-segundaria);
+    
+}
+
+.apresentacao_link_navegacao:hover {
+    background-color: var(--cor-hover);
+}
+
+.apresentacao_imagem {
+    width: 50%;
+}
+
+.rodape {
+    color: var(--cor-primaria);
+    background-color: var(--cor-terciaria);
+    padding: 20px;
+    text-align: center;
+    font-family: var(--fonte-segundaria) ;
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+
+  /* Menu lateral fixo */
+    .sidebar {
+      height: 100vh;
+      width: 200px;              /* largura quando aberto */
+      background-color: #111;
+      display: flex;
+      flex-direction: column;
+      padding-top: 20px;
+      transition: width 0.3s;   /* animação suave */
+      position: fixed;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      width: 60px;
+    }
+
+        /* Links */
+    .sidebar a {
+      color: white;
+      padding: 15px;
+      text-decoration: none;
+      font-size: 1.12rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .sidebar a:hover {
+      background-color: #575757;
+    }
+
+    /* Ícone de menu */
+    .menu-toggle {
+      position: absolute;
+      top: 10px;
+      right: -40px;
+      background: #111;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      font-size: 1.2rem;
+    }
+
+    /* Conteúdo principal */
+    .main {
+      margin-left: 200px;
+      padding: 20px;
+      transition: margin-left 0.3s;
+      flex: 1;
+    }
+
+    /* Ajusta quando menu está recolhido */
+    .main.shift {
+      margin-left: 60px;
+    }
+
+    @media (max-width: 1200px) {
+        .cabecario {
+            padding: 10%;   
+        }
+
+        .cabecario_menu {
+            justify-content: center;
+        }
+        
+        .apresentacao {
+            flex-direction: column-reverse;
+            padding: 5%;
+        }
+        
+        .apresentacao_conteudo {
+            width: auto;
+
+        }
+    }
